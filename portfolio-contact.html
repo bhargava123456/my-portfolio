@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Smith — Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;--surface:#0f0f0f;--surface2:#161616;--surface3:#1e1e1e;
+  --accent:#FF3D00;--accent2:#FF6B35;--text:#f0ede8;--muted:#5a5550;
+  --border:rgba(255,255,255,0.06);
+  --font-display:'Syne',sans-serif;--font-mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-mono);cursor:none;overflow-x:hidden;}
+
+/* ── CURSOR ── */
+#cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s,height .3s;}
+#cursor-trail{position:fixed;width:40px;height:40px;border:1px solid rgba(255,61,0,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease-out;}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:28px;height:28px;}
+body:has(a:hover) #cursor-trail,body:has(button:hover) #cursor-trail{width:64px;height:64px;border-color:rgba(255,61,0,0.15);}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,5,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--text);text-decoration:none;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;position:relative;}
+.nav-links a{padding:8px 20px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:block;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-underline{position:absolute;bottom:-2px;height:1px;background:var(--accent);transition:left .3s cubic-bezier(0.34,1.56,0.64,1),width .3s cubic-bezier(0.34,1.56,0.64,1);}
+.nav-cta{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:8px 20px;border-radius:2px;text-decoration:none;transition:background .2s,color .2s;cursor:none;}
+.nav-cta:hover{background:var(--accent);color:#fff;}
+
+/* ── PAGE HERO ── */
+.page-hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 48px 100px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.ghost-text{position:absolute;font-family:var(--font-display);font-size:clamp(100px,22vw,320px);font-weight:800;color:rgba(255,61,0,0.03);bottom:-20px;left:-10px;white-space:nowrap;pointer-events:none;letter-spacing:-8px;animation:ghostDrift 8s ease-in-out infinite;}
+@keyframes ghostDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(20px)}}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;}
+.hero-left{}
+.page-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .7s .1s forwards;}
+.page-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--accent);}
+.kinetic-title{font-family:var(--font-display);font-size:clamp(52px,9vw,128px);font-weight:800;line-height:0.88;letter-spacing:-4px;margin-bottom:40px;}
+.kt-line{display:block;overflow:hidden;}
+.kt-word{display:inline-flex;}
+.kt-char{display:inline-block;transform:translateY(110%);animation:slideUp .9s cubic-bezier(0.16,1,0.3,1) forwards;will-change:transform;}
+.acc{color:var(--accent);}
+.hero-meta-row{display:flex;flex-direction:column;gap:16px;opacity:0;animation:fadeUp .7s .7s forwards;}
+.avail-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(34,197,94,0.25);padding:9px 16px;border-radius:2px;font-size:12px;color:var(--muted);width:fit-content;}
+.green-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse-dot 2s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.5);}50%{box-shadow:0 0 0 6px rgba(34,197,94,0);}}
+.avail-date{color:var(--text);}
+.response-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+.clock-icon{width:14px;height:14px;border:1px solid var(--muted);border-radius:50%;position:relative;display:inline-block;flex-shrink:0;}
+.clock-icon::before{content:'';position:absolute;width:1px;height:4px;background:var(--muted);left:50%;top:2px;transform:translateX(-50%);}
+.clock-icon::after{content:'';position:absolute;width:4px;height:1px;background:var(--muted);left:50%;top:50%;transform:translateY(-50%);}
+.last-seen{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.last-seen-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;}
+
+/* Hero right — quick contact */
+.hero-right-panel{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:32px;opacity:0;animation:fadeUp .8s .5s forwards;}
+.panel-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+.quick-links{display:flex;flex-direction:column;gap:2px;}
+.quick-link{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--border);border-radius:2px;text-decoration:none;color:var(--text);transition:background .2s,border-color .2s;cursor:none;background:var(--bg);}
+.quick-link:hover{background:var(--surface2);border-color:rgba(255,255,255,0.12);}
+.quick-link-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);}
+.quick-link:hover .quick-link-icon{transform:scale(1.15) rotate(-8deg);}
+.quick-link-body{flex:1;}
+.quick-link-name{font-size:13px;font-weight:400;margin-bottom:2px;}
+.quick-link-sub{font-size:11px;color:var(--muted);}
+.quick-link-arrow{font-size:14px;color:var(--muted);transition:transform .2s,color .2s;}
+.quick-link:hover .quick-link-arrow{transform:translateX(4px);color:var(--accent);}
+.copy-email-btn{background:none;border:none;font-family:var(--font-mono);cursor:none;width:100%;}
+.copy-toast{font-size:10px;color:#22c55e;margin-left:auto;opacity:0;transition:opacity .2s;}
+.copy-toast.show{opacity:1;}
+
+/* ── MULTI-STEP FORM ── */
+.form-section{padding:100px 48px;border-top:1px solid var(--border);}
+.form-wrap{max-width:740px;}
+.form-section-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.form-section-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--accent);}
+.form-title{font-family:var(--font-display);font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:48px;}
+
+/* Step indicator */
+.step-indicator{display:flex;align-items:center;gap:0;margin-bottom:48px;}
+.step-node{display:flex;align-items:center;gap:10px;}
+.step-circle{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);transition:all .4s cubic-bezier(0.34,1.56,0.64,1);flex-shrink:0;}
+.step-circle.active{border-color:var(--accent);color:var(--accent);background:rgba(255,61,0,0.08);}
+.step-circle.done{border-color:var(--accent);background:var(--accent);color:#fff;}
+.step-label-text{font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);transition:color .3s;}
+.step-node.active .step-label-text{color:var(--text);}
+.step-connector{flex:1;height:1px;background:var(--border);margin:0 12px;position:relative;overflow:hidden;}
+.step-connector-fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--accent);transition:width .6s cubic-bezier(0.16,1,0.3,1);}
+.step-connector-fill.done{width:100%;}
+
+/* Form panels */
+.form-panels{position:relative;overflow:hidden;}
+.form-panel{display:none;opacity:0;transform:translateX(40px);}
+.form-panel.active{display:block;animation:panelIn .5s cubic-bezier(0.34,1.2,0.64,1) forwards;}
+.form-panel.exit{display:block;animation:panelOut .35s cubic-bezier(0.4,0,1,1) forwards;}
+@keyframes panelIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes panelOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-40px)}}
+
+.panel-question{font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:32px;line-height:1.2;}
+.panel-question span{color:var(--accent);}
+
+/* Floating label input */
+.float-field{position:relative;margin-bottom:24px;}
+.float-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:22px 16px 8px;font-family:var(--font-mono);font-size:15px;color:var(--text);outline:none;transition:border-color .2s;appearance:none;}
+.float-input:focus{border-color:rgba(255,61,0,0.5);}
+.float-input::placeholder{color:transparent;}
+.float-label{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none;transition:all .2s cubic-bezier(0.16,1,0.3,1);}
+.float-input:focus~.float-label,.float-input:not(:placeholder-shown)~.float-label{top:10px;transform:none;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+.float-input:focus{border-color:rgba(255,61,0,0.5);}
+textarea.float-input{min-height:140px;resize:vertical;padding-top:28px;}
+.char-counter{text-align:right;font-size:11px;color:var(--muted);margin-top:6px;transition:color .2s;}
+.char-counter.warn{color:#EF9F27;}
+.char-counter.max{color:var(--accent);}
+
+/* Service chips */
+.service-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
+.service-chip{font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;padding:10px 20px;border:1px solid var(--border);border-radius:2px;background:var(--bg);color:var(--muted);cursor:none;transition:all .2s cubic-bezier(0.34,1.56,0.64,1);user-select:none;display:flex;align-items:center;gap:8px;}
+.service-chip:hover{border-color:rgba(255,255,255,0.15);color:var(--text);}
+.service-chip.selected{border-color:var(--accent);color:var(--accent);background:rgba(255,61,0,0.08);}
+.service-chip.selected::before{content:'✓';font-size:11px;}
+.service-chip:active{transform:scale(0.96);}
+
+/* Budget slider */
+.budget-wrap{margin-bottom:32px;}
+.budget-display{font-family:var(--font-display);font-size:48px;font-weight:800;letter-spacing:-2px;color:var(--text);margin-bottom:24px;transition:color .2s;}
+.budget-display.active{color:var(--accent);}
+.slider-track{position:relative;height:2px;background:var(--surface2);border-radius:999px;margin:0 0 16px;}
+.slider-fill-custom{position:absolute;left:0;top:0;height:100%;background:var(--accent);border-radius:999px;pointer-events:none;transition:width .05s;}
+.budget-slider{width:100%;appearance:none;background:transparent;cursor:none;position:relative;z-index:1;height:2px;margin:0;}
+.budget-slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:none;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent);transition:transform .2s cubic-bezier(0.34,1.56,0.64,1);}
+.budget-slider::-webkit-slider-thumb:hover{transform:scale(1.3);}
+.budget-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);letter-spacing:0.06em;}
+
+/* Form nav buttons */
+.form-nav{display:flex;align-items:center;gap:16px;margin-top:40px;}
+.btn-next{font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;padding:14px 36px;border:1px solid var(--text);border-radius:2px;background:var(--text);color:var(--bg);cursor:none;transition:background .2s,border-color .2s,transform .15s;position:relative;overflow:hidden;}
+.btn-next:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-next:active{transform:scale(0.97);}
+.btn-back{font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 24px;border:none;background:none;color:var(--muted);cursor:none;transition:color .2s;}
+.btn-back:hover{color:var(--text);}
+
+/* Submit button morph */
+.btn-submit{font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;padding:14px 48px;border:1px solid var(--text);border-radius:2px;background:var(--text);color:var(--bg);cursor:none;transition:all .4s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden;min-width:180px;}
+.btn-submit:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-submit.loading{width:52px;height:52px;padding:0;border-radius:50%;border-color:var(--accent);background:var(--bg);pointer-events:none;}
+.btn-submit.loading .btn-label{opacity:0;}
+.btn-submit.success{width:52px;height:52px;padding:0;border-radius:50%;background:var(--accent);border-color:var(--accent);pointer-events:none;}
+.btn-submit.success .btn-label{opacity:0;}
+.spinner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
+.spinner svg{animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-submit.loading .spinner{opacity:1;}
+.checkmark-anim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
+.btn-submit.success .checkmark-anim{opacity:1;}
+
+/* ── CONFETTI CANVAS ── */
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:8000;}
+
+/* ── SUCCESS STATE ── */
+.success-state{display:none;text-align:center;padding:60px 0;}
+.success-state.show{display:block;animation:fadeUp .7s forwards;}
+.success-icon{font-size:48px;margin-bottom:24px;animation:bounceIn .8s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes bounceIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-title{font-family:var(--font-display);font-size:40px;font-weight:800;letter-spacing:-1px;margin-bottom:12px;}
+.success-sub{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ── TESTIMONIALS CAROUSEL ── */
+.testimonials-section{padding:100px 48px;border-top:1px solid var(--border);}
+.testimonials-carousel{position:relative;overflow:hidden;margin-top:48px;}
+.testimonials-track{display:flex;transition:transform .6s cubic-bezier(0.34,1.2,0.64,1);}
+.testimonial-slide{min-width:100%;padding:48px;background:var(--surface);border:1px solid var(--border);border-radius:4px;}
+.t-stars{color:var(--accent);font-size:14px;letter-spacing:3px;margin-bottom:20px;}
+.t-quote{font-size:clamp(16px,2.5vw,22px);font-family:var(--font-display);font-weight:400;line-height:1.5;color:var(--text);margin-bottom:32px;letter-spacing:-0.2px;}
+.t-author{display:flex;align-items:center;gap:14px;}
+.t-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-family:var(--font-display);font-weight:700;flex-shrink:0;}
+.t-name{font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:2px;}
+.t-role{font-size:11px;color:var(--muted);letter-spacing:0.04em;}
+.carousel-controls{display:flex;align-items:center;gap:16px;margin-top:24px;}
+.carousel-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--muted);cursor:none;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s cubic-bezier(0.34,1.56,0.64,1);}
+.carousel-btn:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.12);}
+.carousel-dots{display:flex;gap:8px;}
+.carousel-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:all .3s cubic-bezier(0.34,1.56,0.64,1);cursor:none;}
+.carousel-dot.active{background:var(--accent);transform:scale(1.4);}
+
+/* ── SOCIAL LINKS ── */
+.social-section{padding:80px 48px;border-top:1px solid var(--border);}
+.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-top:48px;}
+.social-card{background:var(--surface);padding:32px 28px;display:flex;flex-direction:column;gap:16px;cursor:none;text-decoration:none;color:var(--text);transition:background .2s;position:relative;overflow:hidden;}
+.social-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;}
+.social-card:hover::before{opacity:1;}
+.social-card:hover{background:var(--surface2);}
+.social-icon{font-size:20px;transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);}
+.social-card:hover .social-icon{transform:scale(1.2) rotate(-8deg);}
+.social-name{font-family:var(--font-display);font-size:18px;font-weight:700;transition:color .2s;}
+.social-handle{font-size:11px;color:var(--muted);letter-spacing:0.05em;transition:color .2s;}
+.social-arrow{position:absolute;top:20px;right:20px;font-size:16px;color:var(--muted);opacity:0;transform:translate(-4px,4px);transition:all .2s;}
+.social-card:hover .social-arrow{opacity:1;transform:translate(0,0);}
+
+/* Platform brand colors on hover */
+.social-card.github:hover .social-name{color:#f0f0f0;}
+.social-card.linkedin:hover .social-name{color:#0A66C2;}
+.social-card.twitter:hover .social-name{color:#1DA1F2;}
+.social-card.dribbble:hover .social-name{color:#EA4C89;}
+
+/* ── INFO SECTION ── */
+.info-section{padding:80px 48px;border-top:1px solid var(--border);}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.info-card{background:var(--surface);padding:40px 32px;}
+.info-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.info-value{font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:8px;}
+.info-sub{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ── NDA NOTE ── */
+.nda-strip{padding:20px 48px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;gap:16px;}
+.nda-icon{color:var(--accent);font-size:14px;flex-shrink:0;}
+.nda-text{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* ── FOOTER ── */
+footer{padding:80px 48px 48px;border-top:1px solid var(--border);}
+.footer-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding-bottom:48px;border-bottom:1px solid var(--border);margin-bottom:40px;}
+.footer-brand .footer-logo{font-family:var(--font-display);font-weight:800;font-size:28px;color:var(--text);text-decoration:none;display:block;margin-bottom:16px;}
+.footer-brand .footer-logo span{color:var(--accent);}
+.footer-tagline{font-size:13px;color:var(--muted);line-height:1.7;max-width:300px;}
+
+/* Animated signature */
+.signature-wrap{margin-top:24px;}
+.sig-svg path{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2s ease;}
+.signature-wrap.animate .sig-svg path{stroke-dashoffset:0;}
+
+.footer-right{display:flex;flex-direction:column;justify-content:space-between;}
+.footer-nav-group{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px;}
+.footer-nav-item{font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;cursor:none;}
+.footer-nav-item:hover{color:var(--text);border-color:var(--border);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;}
+.footer-copy{font-size:11px;color:var(--muted);}
+.footer-built{font-size:11px;color:var(--muted);}
+.footer-built span{color:var(--accent);}
+
+/* ── BACK TO TOP ── */
+#back-top{position:fixed;bottom:32px;right:32px;width:52px;height:52px;cursor:none;z-index:500;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;display:flex;align-items:center;justify-content:center;}
+#back-top.visible{opacity:1;transform:translateY(0);}
+#back-top svg{position:absolute;inset:0;overflow:visible;}
+.back-top-inner{width:40px;height:40px;background:var(--surface2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);transition:all .2s cubic-bezier(0.34,1.56,0.64,1);}
+#back-top:hover .back-top-inner{background:var(--accent);color:#fff;transform:scale(1.1);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.1s;}.reveal-d2{transition-delay:.2s;}.reveal-d3{transition-delay:.3s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  .page-hero,.form-section,.testimonials-section,.social-section,.info-section,.nda-strip,footer{padding-left:24px;padding-right:24px;}
+  .hero-grid{grid-template-columns:1fr;gap:40px;}
+  .social-grid{grid-template-columns:1fr 1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:12px;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="portfolio-home.html" class="nav-logo">JS<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <div class="nav-underline" id="navUnderline"></div>
+    <li><a href="portfolio-home.html">Work</a></li>
+    <li><a href="portfolio-apps.html">Apps</a></li>
+    <li><a href="portfolio-about.html">About</a></li>
+    <li><a href="#" class="active">Contact</a></li>
+  </ul>
+  <a href="#form-section" class="nav-cta">Send message</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ghost-text">CONTACT</div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="page-eyebrow">Let's make something</div>
+      <h1 class="kinetic-title" id="kineticTitle">
+        <span class="kt-line"></span>
+        <span class="kt-line"></span>
+        <span class="kt-line"></span>
+      </h1>
+      <div class="hero-meta-row">
+        <div class="avail-chip">
+          <span class="green-dot"></span>
+          Available from&nbsp;<span class="avail-date">April 7, 2026</span>
+        </div>
+        <div class="response-row">
+          <span class="clock-icon"></span>
+          Replies within 24 hours, usually much faster
+        </div>
+        <div class="last-seen">
+          <span class="last-seen-dot"></span>
+          <span id="lastSeen">Last seen today</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right-panel">
+      <div class="panel-label">Quick contact</div>
+      <div class="quick-links">
+        <div class="quick-link copy-email-btn" id="copyEmailBtn">
+          <div class="quick-link-icon" style="background:rgba(255,61,0,0.1);color:var(--accent);">@</div>
+          <div class="quick-link-body">
+            <div class="quick-link-name">hi@jordan.dev</div>
+            <div class="quick-link-sub">Click to copy address</div>
+          </div>
+          <span class="copy-toast" id="copyToast">Copied!</span>
+          <span class="quick-link-arrow">→</span>
+        </div>
+        <a href="https://wa.me/33600000000" class="quick-link">
+          <div class="quick-link-icon" style="background:rgba(37,211,102,0.1);color:#25D366;">💬</div>
+          <div class="quick-link-body">
+            <div class="quick-link-name">WhatsApp</div>
+            <div class="quick-link-sub">Chat now — instant response</div>
+          </div>
+          <span class="quick-link-arrow">→</span>
+        </a>
+        <a href="https://linkedin.com/in/jordansmith" class="quick-link">
+          <div class="quick-link-icon" style="background:rgba(10,102,194,0.1);color:#0A66C2;">in</div>
+          <div class="quick-link-body">
+            <div class="quick-link-name">LinkedIn</div>
+            <div class="quick-link-sub">Connect professionally</div>
+          </div>
+          <span class="quick-link-arrow">→</span>
+        </a>
+        <a href="https://cal.com/jordansmith" class="quick-link">
+          <div class="quick-link-icon" style="background:rgba(255,255,255,0.05);color:var(--text);">📅</div>
+          <div class="quick-link-body">
+            <div class="quick-link-name">Book a call</div>
+            <div class="quick-link-sub">30 min intro — free</div>
+          </div>
+          <span class="quick-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-section reveal">
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-label">Based in</div>
+      <div class="info-value">Paris, France 🇫🇷</div>
+      <div class="info-sub">Working with clients globally. Timezone CET (UTC+1). Overlap with US East possible.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">Engagement types</div>
+      <div class="info-value">Flexible</div>
+      <div class="info-sub">Project-based, retainer, or full-time freelance. Minimum 2-week engagements.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">Confidentiality</div>
+      <div class="info-value">NDA available</div>
+      <div class="info-sub">All conversations are confidential by default. Happy to sign NDAs before scoping calls.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MULTI-STEP FORM -->
+<div class="form-section" id="form-section">
+  <div class="form-wrap">
+    <div class="form-section-eyebrow reveal">Work together</div>
+    <h2 class="form-title reveal">Tell me about<br>your project<span class="acc">.</span></h2>
+
+    <!-- Step indicator -->
+    <div class="step-indicator reveal" id="stepIndicator">
+      <div class="step-node active" id="node0">
+        <div class="step-circle active" id="circle0">1</div>
+        <span class="step-label-text">You</span>
+      </div>
+      <div class="step-connector"><div class="step-connector-fill" id="fill01"></div></div>
+      <div class="step-node" id="node1">
+        <div class="step-circle" id="circle1">2</div>
+        <span class="step-label-text">Project</span>
+      </div>
+      <div class="step-connector"><div class="step-connector-fill" id="fill12"></div></div>
+      <div class="step-node" id="node2">
+        <div class="step-circle" id="circle2">3</div>
+        <span class="step-label-text">Budget</span>
+      </div>
+      <div class="step-connector"><div class="step-connector-fill" id="fill23"></div></div>
+      <div class="step-node" id="node3">
+        <div class="step-circle" id="circle3">4</div>
+        <span class="step-label-text">Message</span>
+      </div>
+    </div>
+
+    <!-- Panels -->
+    <div class="form-panels" id="formPanels">
+
+      <!-- Step 1: You -->
+      <div class="form-panel active" id="panel0">
+        <div class="panel-question">First, what's your <span>name</span>?</div>
+        <div class="float-field">
+          <input class="float-input" id="f-name" type="text" placeholder=" ">
+          <label class="float-label">Your full name</label>
+        </div>
+        <div class="float-field">
+          <input class="float-input" id="f-email" type="email" placeholder=" ">
+          <label class="float-label">Email address</label>
+        </div>
+        <div class="float-field">
+          <input class="float-input" id="f-company" type="text" placeholder=" ">
+          <label class="float-label">Company (optional)</label>
+        </div>
+        <div class="form-nav">
+          <button class="btn-next" onclick="goStep(1)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Project -->
+      <div class="form-panel" id="panel1">
+        <div class="panel-question">What kind of <span>work</span> do you need?</div>
+        <div class="service-chips" id="serviceChips">
+          <div class="service-chip" onclick="toggleChip(this)">Web app</div>
+          <div class="service-chip" onclick="toggleChip(this)">Mobile app</div>
+          <div class="service-chip" onclick="toggleChip(this)">Design system</div>
+          <div class="service-chip" onclick="toggleChip(this)">AI / data</div>
+          <div class="service-chip" onclick="toggleChip(this)">API / backend</div>
+          <div class="service-chip" onclick="toggleChip(this)">Consulting</div>
+          <div class="service-chip" onclick="toggleChip(this)">Something else</div>
+        </div>
+        <div class="float-field">
+          <input class="float-input" id="f-timeline" type="text" placeholder=" ">
+          <label class="float-label">Ideal timeline (e.g. "6 weeks from April")</label>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goStep(0)">← Back</button>
+          <button class="btn-next" onclick="goStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Budget -->
+      <div class="form-panel" id="panel2">
+        <div class="panel-question">What's your <span>budget</span> range?</div>
+        <div class="budget-wrap">
+          <div class="budget-display" id="budgetDisplay">€5,000</div>
+          <div class="slider-track">
+            <div class="slider-fill-custom" id="sliderFill"></div>
+            <input class="budget-slider" id="budgetSlider" type="range" min="0" max="100" value="20" step="1">
+          </div>
+          <div class="budget-labels">
+            <span>€2k</span><span>€10k</span><span>€25k</span><span>€50k+</span>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goStep(1)">← Back</button>
+          <button class="btn-next" onclick="goStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Message -->
+      <div class="form-panel" id="panel3">
+        <div class="panel-question">Tell me <span>more</span> about it.</div>
+        <div class="float-field">
+          <textarea class="float-input" id="f-message" placeholder=" " maxlength="600"></textarea>
+          <label class="float-label">Your message</label>
+        </div>
+        <div class="char-counter" id="charCounter">0 / 600</div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goStep(2)">← Back</button>
+          <button class="btn-submit" id="submitBtn" onclick="submitForm()">
+            <span class="btn-label">Send message</span>
+            <div class="spinner">
+              <svg width="20" height="20" viewBox="0 0 20 20">
+                <circle cx="10" cy="10" r="8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="25 27" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="checkmark-anim">
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
+                <path d="M1.5 8L7.5 14L18.5 1.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26" stroke-dashoffset="26">
+                  <animate attributeName="stroke-dashoffset" from="26" to="0" dur="0.5s" begin="0s" fill="freeze"/>
+                </path>
+              </svg>
+            </div>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Success state -->
+    <div class="success-state" id="successState">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Message sent<span class="acc">.</span></div>
+      <p class="success-sub">Thanks for reaching out! I'll be in your inbox within 24 hours.<br>While you wait — explore <a href="portfolio-apps.html" style="color:var(--accent);text-decoration:none;">my latest projects</a>.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- TESTIMONIALS CAROUSEL -->
+<div class="testimonials-section">
+  <div class="form-section-eyebrow reveal">What clients say</div>
+  <h2 class="form-title reveal" style="margin-bottom:0;">Kind words<span class="acc">.</span></h2>
+  <div class="testimonials-carousel reveal" id="carousel">
+    <div class="testimonials-track" id="carouselTrack">
+      <div class="testimonial-slide">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"Jordan delivered 6 weeks early. The code quality was so exceptional our senior engineers thought it was a team of four, not one person."</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:rgba(255,61,0,0.1);color:var(--accent);">AL</div>
+          <div><div class="t-name">Alex Liu</div><div class="t-role">CTO, Luminary · Series A</div></div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"The best frontend engineer we've ever worked with. Turned rough Figma mockups into pixel-perfect reality with animations we didn't even ask for — but couldn't imagine living without."</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:rgba(10,102,194,0.1);color:#0A66C2;">SP</div>
+          <div><div class="t-name">Sara Park</div><div class="t-role">Product Lead, Vercel</div></div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"Jordan doesn't just build what you ask for — they improve it. Every conversation felt like a collaboration with someone who genuinely cared about the outcome."</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:rgba(255,255,255,0.05);color:var(--muted);">MK</div>
+          <div><div class="t-name">Marc Kowalski</div><div class="t-role">Founder, Orbit</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-controls reveal">
+    <button class="carousel-btn" id="prevBtn" onclick="moveCarousel(-1)">←</button>
+    <div class="carousel-dots" id="carouselDots">
+      <div class="carousel-dot active"></div>
+      <div class="carousel-dot"></div>
+      <div class="carousel-dot"></div>
+    </div>
+    <button class="carousel-btn" id="nextBtn" onclick="moveCarousel(1)">→</button>
+  </div>
+</div>
+
+<!-- SOCIAL LINKS -->
+<div class="social-section">
+  <div class="form-section-eyebrow reveal">Find me online</div>
+  <div class="social-grid reveal">
+    <a href="https://github.com/jordansmith" class="social-card github">
+      <div class="social-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      </div>
+      <div class="social-name">GitHub</div>
+      <div class="social-handle">@jordansmith · 5.2k stars</div>
+      <span class="social-arrow">↗</span>
+    </a>
+    <a href="https://linkedin.com/in/jordansmith" class="social-card linkedin">
+      <div class="social-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </div>
+      <div class="social-name">LinkedIn</div>
+      <div class="social-handle">Jordan Smith</div>
+      <span class="social-arrow">↗</span>
+    </a>
+    <a href="https://twitter.com/jordansmith" class="social-card twitter">
+      <div class="social-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </div>
+      <div class="social-name">Twitter / X</div>
+      <div class="social-handle">@jordandev</div>
+      <span class="social-arrow">↗</span>
+    </a>
+    <a href="https://dribbble.com/jordansmith" class="social-card dribbble">
+      <div class="social-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.048 6.39 1.73 1.35 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4.01-.806zm-9.98-2.71c.25-.433 3.297-5.426 8.57-7.17.152-.05.308-.1.463-.138-.303-.Sessions-.606-.76-4.57-1.54-4.57s-4.57 1.54-4.57 1.54zm1.033-6.27c.17.065 4.57 1.54 4.57 1.54z"/></svg>
+      </div>
+      <div class="social-name">Dribbble</div>
+      <div class="social-handle">Design shots</div>
+      <span class="social-arrow">↗</span>
+    </a>
+  </div>
+</div>
+
+<!-- NDA -->
+<div class="nda-strip reveal">
+  <span class="nda-icon">🔒</span>
+  <span class="nda-text">All conversations are confidential by default. I'm happy to sign an NDA before any scoping call. Your project ideas are safe here.</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top reveal">
+    <div class="footer-brand">
+      <a href="portfolio-home.html" class="footer-logo">JS<span>.</span></a>
+      <p class="footer-tagline">Building products people actually use. Available for select projects from April 2026.</p>
+      <div class="signature-wrap" id="signatureWrap">
+        <svg class="sig-svg" width="160" height="60" viewBox="0 0 160 60" fill="none">
+          <path d="M10 40 C20 20, 30 45, 40 35 C50 25, 45 50, 60 38 C70 30, 65 45, 80 40 C90 36, 88 20, 100 30 C108 38, 105 50, 118 42 C128 36, 125 22, 140 32 C148 38, 145 50, 155 45"
+            stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" fill="none"
+            style="stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.4s cubic-bezier(0.16,1,0.3,1);"/>
+        </svg>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-nav-group">
+        <a href="portfolio-home.html" class="footer-nav-item">Home</a>
+        <a href="https://github.com/jordansmith" class="footer-nav-item">GitHub</a>
+        <a href="portfolio-apps.html" class="footer-nav-item">Projects</a>
+        <a href="https://linkedin.com/in/jordansmith" class="footer-nav-item">LinkedIn</a>
+        <a href="portfolio-about.html" class="footer-nav-item">About</a>
+        <a href="https://twitter.com/jordandev" class="footer-nav-item">Twitter</a>
+        <a href="#form-section" class="footer-nav-item">Contact</a>
+        <a href="https://dribbble.com/jordansmith" class="footer-nav-item">Dribbble</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom reveal">
+    <p class="footer-copy">© <span id="year"></span> Jordan Smith. All rights reserved.</p>
+    <p class="footer-built">Built with <span>Next.js</span> · <span>GSAP</span> · <span>Three.js</span> · Designed in <span>Figma</span></p>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="52" height="52" viewBox="0 0 52 52">
+    <circle cx="26" cy="26" r="24" fill="none" stroke="var(--border)" stroke-width="1"/>
+    <circle id="progressRing" cx="26" cy="26" r="24" fill="none" stroke="var(--accent)" stroke-width="1.5"
+      stroke-dasharray="150.8" stroke-dashoffset="150.8" stroke-linecap="round"
+      transform="rotate(-90 26 26)" style="transition:stroke-dashoffset .1s;"/>
+  </svg>
+  <div class="back-top-inner">↑</div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove', e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function animTrail(){tx+=(mx-tx)*.12;ty+=(my-ty)*.12;trail.style.left=tx+'px';trail.style.top=ty+'px';requestAnimationFrame(animTrail);})();
+
+/* ── NAV UNDERLINE ── */
+const navLinkEls = document.querySelectorAll('.nav-links li a');
+const underline = document.getElementById('navUnderline');
+function moveUnderline(el){
+  const li=el.closest('li'),parent=document.getElementById('navLinks');
+  const r=li.getBoundingClientRect(),pr=parent.getBoundingClientRect();
+  underline.style.left=(r.left-pr.left)+'px';
+  underline.style.width=r.width+'px';
+}
+navLinkEls.forEach(a=>a.addEventListener('mouseenter',()=>moveUnderline(a)));
+document.getElementById('navLinks').addEventListener('mouseleave',()=>{
+  const act=document.querySelector('.nav-links a.active');if(act)moveUnderline(act);
+});
+setTimeout(()=>{const act=document.querySelector('.nav-links a.active');if(act)moveUnderline(act);},100);
+
+/* ── KINETIC TITLE ── */
+const titleWords = ['Let\'s','Talk','.'];
+const titleLines = document.querySelectorAll('.kt-line');
+const lineWords = [['Let\'s'],['Talk'],['.']];
+lineWords.forEach((words, li) => {
+  const line = titleLines[li];
+  words.forEach(word => {
+    const wordEl = document.createElement('span');
+    wordEl.className = 'kt-word';
+    if(word === '.') wordEl.style.color = 'var(--accent)';
+    [...word].forEach((ch, ci) => {
+      const span = document.createElement('span');
+      span.className = 'kt-char';
+      span.textContent = ch === ' ' ? '\u00a0' : ch;
+      span.style.animationDelay = (0.15 + li * 0.18 + ci * 0.04) + 's';
+      wordEl.appendChild(span);
+    });
+    line.appendChild(wordEl);
+    if(li < lineWords.length - 1) line.appendChild(document.createTextNode(' '));
+  });
+});
+
+/* ── LAST SEEN ── */
+(function(){
+  const now = new Date();
+  const h = now.getHours();
+  const label = h < 12 ? 'this morning' : h < 17 ? 'this afternoon' : 'this evening';
+  document.getElementById('lastSeen').textContent = 'Last seen ' + label + ' at ' + String(h).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+})();
+
+/* ── COPY EMAIL ── */
+document.getElementById('copyEmailBtn').addEventListener('click', function(){
+  navigator.clipboard.writeText('hi@jordan.dev').catch(()=>{});
+  const toast = document.getElementById('copyToast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 2000);
+});
+
+/* ── MULTI-STEP FORM ── */
+let currentStep = 0;
+const totalSteps = 4;
+
+function goStep(next) {
+  const oldPanel = document.getElementById('panel' + currentStep);
+  oldPanel.classList.remove('active');
+  oldPanel.classList.add('exit');
+  setTimeout(()=>{ oldPanel.classList.remove('exit'); oldPanel.style.display='none'; }, 350);
+
+  currentStep = next;
+  const newPanel = document.getElementById('panel' + currentStep);
+  newPanel.style.display = 'block';
+  newPanel.classList.remove('exit');
+  newPanel.classList.add('active');
+
+  updateStepUI();
+
+  // focus first input
+  setTimeout(()=>{
+    const inp = newPanel.querySelector('input,textarea');
+    if(inp) inp.focus();
+  }, 400);
+}
+
+function updateStepUI() {
+  for(let i=0;i<totalSteps;i++){
+    const circle = document.getElementById('circle'+i);
+    const node = document.getElementById('node'+i);
+    if(i < currentStep){ circle.classList.add('done'); circle.classList.remove('active'); circle.textContent='✓'; }
+    else if(i === currentStep){ circle.classList.add('active'); circle.classList.remove('done'); circle.textContent=String(i+1); }
+    else{ circle.classList.remove('active','done'); circle.textContent=String(i+1); }
+    node.classList.toggle('active', i===currentStep);
+  }
+  // connector fills
+  ['01','12','23'].forEach((pair,i)=>{
+    const fill = document.getElementById('fill'+pair);
+    if(fill) fill.classList.toggle('done', currentStep > i);
+  });
+}
+
+/* ── SERVICE CHIPS ── */
+function toggleChip(el){
+  el.classList.toggle('selected');
+}
+
+/* ── BUDGET SLIDER ── */
+const slider = document.getElementById('budgetSlider');
+const budgetDisplay = document.getElementById('budgetDisplay');
+const sliderFill = document.getElementById('sliderFill');
+
+function getBudgetLabel(val){
+  if(val < 15) return '€2,000';
+  if(val < 30) return '€5,000';
+  if(val < 45) return '€10,000';
+  if(val < 60) return '€15,000';
+  if(val < 75) return '€25,000';
+  if(val < 90) return '€40,000';
+  return '€50,000+';
+}
+
+slider.addEventListener('input', function(){
+  budgetDisplay.textContent = getBudgetLabel(+this.value);
+  budgetDisplay.classList.add('active');
+  sliderFill.style.width = this.value + '%';
+});
+
+/* ── CHAR COUNTER ── */
+const msgTextarea = document.getElementById('f-message');
+const charCounter = document.getElementById('charCounter');
+msgTextarea.addEventListener('input', function(){
+  const len = this.value.length;
+  const max = parseInt(this.getAttribute('maxlength'));
+  charCounter.textContent = len + ' / ' + max;
+  charCounter.className = 'char-counter' + (len > max*0.9 ? (len >= max ? ' max' : ' warn') : '');
+  if(len >= max){ this.classList.add('shake'); setTimeout(()=>this.classList.remove('shake'),400); }
+});
+
+/* ── SUBMIT ── */
+function submitForm(){
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    btn.classList.add('success');
+    fireConfetti();
+
+    setTimeout(()=>{
+      document.getElementById('formPanels').style.display = 'none';
+      document.getElementById('stepIndicator').style.opacity = '0';
+      document.getElementById('successState').classList.add('show');
+    }, 800);
+  }, 1800);
+}
+
+/* ── CONFETTI ── */
+function fireConfetti(){
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const pieces = [];
+  const colors = ['#FF3D00','#FF6B35','#f0ede8','#22c55e','#378ADD','#D4537E'];
+  const btn = document.getElementById('submitBtn');
+  const btnRect = btn.getBoundingClientRect();
+  const originX = btnRect.left + btnRect.width/2;
+  const originY = btnRect.top + btnRect.height/2;
+
+  for(let i=0;i<200;i++){
+    const angle = (Math.random()*Math.PI*2);
+    const speed = Math.random()*12+4;
+    pieces.push({
+      x:originX, y:originY,
+      vx: Math.cos(angle)*speed*(Math.random()*1.5+0.5),
+      vy: Math.sin(angle)*speed*(Math.random()*1.5+0.5)-6,
+      rot: Math.random()*360,
+      rotV: (Math.random()-0.5)*8,
+      w: Math.random()*10+4,
+      h: Math.random()*6+3,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      alpha: 1, life: Math.random()*80+60
+    });
+  }
+
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.vy += 0.25;
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.99;
+      p.rot += p.rotV;
+      p.life--;
+      p.alpha = Math.max(0, p.life/80);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    if(pieces.some(p=>p.life>0)) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* ── TESTIMONIALS CAROUSEL ── */
+let carouselIdx = 0;
+const slides = document.querySelectorAll('.testimonial-slide');
+const totalSlides = slides.length;
+
+function moveCarousel(dir){
+  carouselIdx = (carouselIdx + dir + totalSlides) % totalSlides;
+  document.getElementById('carouselTrack').style.transform = `translateX(-${carouselIdx*100}%)`;
+  document.querySelectorAll('.carousel-dot').forEach((d,i)=>d.classList.toggle('active',i===carouselIdx));
+}
+
+// Auto-advance
+setInterval(()=>moveCarousel(1), 5000);
+
+/* ── REVEAL ── */
+const ro = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');}),{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+
+/* ── BACK TO TOP + SCROLL PROGRESS ── */
+const backTop = document.getElementById('back-top');
+const ring = document.getElementById('progressRing');
+const circumference = 150.8;
+
+window.addEventListener('scroll', ()=>{
+  const scrollPct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  ring.style.strokeDashoffset = circumference - circumference * scrollPct;
+  backTop.classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ── FOOTER SIGNATURE DRAW ── */
+const sigObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const path = e.target.querySelector('path');
+      if(path) path.style.strokeDashoffset = '0';
+      e.target.classList.add('animate');
+    }
+  });
+},{threshold:0.5});
+const sigWrap = document.getElementById('signatureWrap');
+if(sigWrap) sigObs.observe(sigWrap);
+</script>
+</body>
+</html>

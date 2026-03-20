@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Smith — Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050505;
+  --surface: #0f0f0f;
+  --surface2: #161616;
+  --surface3: #1e1e1e;
+  --accent: #FF3D00;
+  --accent2: #FF6B35;
+  --text: #f0ede8;
+  --muted: #5a5550;
+  --border: rgba(255,255,255,0.06);
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-mono); cursor: none; overflow-x: hidden; }
+
+/* CURSOR */
+#cursor { position: fixed; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); mix-blend-mode: difference; transition: width .3s, height .3s; }
+#cursor-trail { position: fixed; width: 40px; height: 40px; border: 1px solid rgba(255,61,0,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .12s ease-out; }
+body:has(a:hover) #cursor, body:has(button:hover) #cursor { width: 28px; height: 28px; }
+body:has(a:hover) #cursor-trail, body:has(button:hover) #cursor-trail { width: 64px; height: 64px; border-color: rgba(255,61,0,0.15); }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 0 48px; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(5,5,5,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 0; list-style: none; position: relative; }
+.nav-links a { padding: 8px 20px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: block; transition: color .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-underline { position: absolute; bottom: -2px; height: 1px; background: var(--accent); transition: left .3s cubic-bezier(0.34,1.56,0.64,1), width .3s cubic-bezier(0.34,1.56,0.64,1); }
+.nav-cta { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 8px 20px; border-radius: 2px; text-decoration: none; transition: background .2s, color .2s; cursor: none; }
+.nav-cta:hover { background: var(--accent); color: #fff; }
+
+/* PAGE HERO */
+.page-hero { padding: 160px 48px 80px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.page-hero::before { content: 'WORK'; position: absolute; font-family: var(--font-display); font-size: clamp(100px,20vw,260px); font-weight: 800; color: rgba(255,61,0,0.03); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; letter-spacing: -6px; }
+.page-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; opacity: 0; animation: fadeUp .7s .1s forwards; }
+.page-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+.page-title { font-family: var(--font-display); font-size: clamp(52px,9vw,128px); font-weight: 800; line-height: 0.9; letter-spacing: -3px; overflow: hidden; }
+.page-title-line { display: block; overflow: hidden; }
+.page-title-line span { display: inline-block; transform: translateY(110%); animation: slideUp .9s cubic-bezier(0.16,1,0.3,1) forwards; }
+.page-title-line:nth-child(1) span { animation-delay: .2s; }
+.page-title-line:nth-child(2) span { animation-delay: .35s; }
+.page-title .acc { color: var(--accent); }
+.page-hero-meta { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 40px; opacity: 0; animation: fadeUp .7s .6s forwards; }
+.page-hero-desc { font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 480px; }
+.page-hero-count { font-family: var(--font-display); font-size: 64px; font-weight: 800; color: rgba(255,255,255,0.06); letter-spacing: -2px; line-height: 1; }
+
+/* COMMAND PALETTE */
+.cmd-hint { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 6px 14px; border-radius: 2px; cursor: none; transition: border-color .2s, color .2s; margin-top: 24px; }
+.cmd-hint:hover { border-color: rgba(255,255,255,0.15); color: var(--text); }
+.kbd { background: var(--surface2); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px; font-size: 10px; font-family: var(--font-mono); }
+
+/* FILTERS */
+.filters-bar { padding: 28px 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0; position: sticky; top: 72px; z-index: 100; background: rgba(5,5,5,0.92); backdrop-filter: blur(20px); }
+.filter-btn { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: none; border: none; padding: 8px 20px; cursor: none; transition: color .2s; position: relative; }
+.filter-btn:first-child { padding-left: 0; }
+.filter-btn.active { color: var(--text); }
+.filter-pill { position: absolute; inset: 0; background: var(--surface2); border-radius: 2px; z-index: -1; transition: left .4s cubic-bezier(0.34,1.56,0.64,1), width .4s cubic-bezier(0.34,1.56,0.64,1), top .4s, height .4s; }
+.sort-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.sort-label { font-size: 11px; color: var(--muted); }
+.sort-select { font-family: var(--font-mono); font-size: 11px; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 2px; cursor: none; outline: none; }
+
+/* GRID */
+.grid-wrap { padding: 48px 48px 120px; }
+.projects-masonry { columns: 2; column-gap: 2px; }
+.p-card { break-inside: avoid; margin-bottom: 2px; background: var(--surface); border: 1px solid transparent; cursor: none; transition: background .3s, border-color .3s, transform .4s cubic-bezier(0.34,1.56,0.64,1); transform-style: preserve-3d; position: relative; overflow: hidden; display: block; }
+.p-card:hover { background: var(--surface2); border-color: var(--border); }
+.p-card.featured { column-span: all; }
+.p-card-inner { padding: 40px; }
+.p-card.featured .p-card-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.p-thumb { width: 100%; aspect-ratio: 16/9; border-radius: 4px; margin-bottom: 28px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.p-thumb-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,61,0,0.04) 1px,transparent 1px), linear-gradient(90deg,rgba(255,61,0,0.04) 1px,transparent 1px); background-size: 28px 28px; }
+.p-thumb-emoji { font-size: 64px; position: relative; z-index: 1; transition: transform .5s cubic-bezier(0.34,1.56,0.64,1); }
+.p-card:hover .p-thumb-emoji { transform: scale(1.15) rotate(-5deg); }
+.p-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.p-num { font-size: 10px; letter-spacing: 0.15em; color: var(--accent); }
+.p-year { font-size: 10px; color: var(--muted); margin-left: auto; }
+.p-badge { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.badge-featured { background: rgba(255,61,0,0.12); color: var(--accent); border: 1px solid rgba(255,61,0,0.2); }
+.badge-oss { background: rgba(34,197,94,0.08); color: #4ade80; border: 1px solid rgba(34,197,94,0.15); }
+.badge-client { background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--border); }
+.p-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; transition: color .2s; }
+.p-card:hover .p-title { color: var(--accent); }
+.p-role { font-size: 11px; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 12px; }
+.p-desc { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+.p-metric { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent); background: rgba(255,61,0,0.08); border: 1px solid rgba(255,61,0,0.15); padding: 4px 10px; border-radius: 2px; margin-bottom: 20px; }
+.p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+.p-tag { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 3px 9px; border-radius: 2px; }
+.p-actions { display: flex; align-items: center; gap: 16px; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s; }
+.p-card:hover .p-actions { opacity: 1; transform: translateY(0); }
+.p-link { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color .2s; cursor: none; }
+.p-link:hover { color: var(--accent); }
+.p-link-divider { color: var(--border); font-size: 16px; }
+.p-card .hover-line { position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--accent); transition: width .4s cubic-bezier(0.34,1.56,0.64,1); }
+.p-card:hover .hover-line { width: 100%; }
+
+/* CASE STUDY OVERLAY */
+#case-overlay { position: fixed; inset: 0; z-index: 500; background: var(--bg); overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .4s; }
+#case-overlay.open { opacity: 1; pointer-events: all; }
+.case-close { position: absolute; top: 28px; right: 48px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--border); padding: 8px 20px; border-radius: 2px; cursor: none; transition: color .2s, border-color .2s; z-index: 10; }
+.case-close:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.case-hscroll { display: flex; height: 100vh; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.case-hscroll::-webkit-scrollbar { display: none; }
+.case-panel { min-width: 100vw; height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: 100px 48px 80px; border-right: 1px solid var(--border); flex-shrink: 0; position: relative; }
+.case-panel-num { font-size: 10px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 20px; }
+.case-panel-title { font-family: var(--font-display); font-size: clamp(40px,6vw,80px); font-weight: 800; letter-spacing: -2px; margin-bottom: 24px; line-height: 1; }
+.case-panel-body { font-size: 14px; color: var(--muted); line-height: 1.85; max-width: 560px; margin-bottom: 40px; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.case-tag { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--border); color: var(--muted); padding: 5px 12px; border-radius: 2px; }
+.case-big-num { font-family: var(--font-display); font-size: clamp(80px,14vw,160px); font-weight: 800; color: rgba(255,61,0,0.08); position: absolute; right: 48px; bottom: 60px; letter-spacing: -4px; line-height: 1; pointer-events: none; }
+.case-nav-dots { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.case-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); transition: background .2s, transform .2s; cursor: none; }
+.case-dot.active { background: var(--accent); transform: scale(1.4); }
+.case-scroll-hint { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
+.case-arrow { animation: float-x 1.5s ease-in-out infinite; }
+@keyframes float-x { 0%,100%{transform:translateX(0)} 50%{transform:translateX(8px)} }
+.case-device { width: 100%; max-width: 500px; aspect-ratio: 16/10; background: var(--surface); border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; overflow: hidden; }
+.case-device-bar { position: absolute; top: 0; left: 0; right: 0; height: 28px; background: var(--surface2); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+.case-dot-red { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+.case-dot-yellow { width: 8px; height: 8px; border-radius: 50%; background: #ffbd2e; }
+.case-dot-green { width: 8px; height: 8px; border-radius: 50%; background: #28c840; }
+
+/* COMMAND PALETTE */
+#cmd-palette { position: fixed; inset: 0; z-index: 600; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); display: flex; align-items: flex-start; justify-content: center; padding-top: 120px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#cmd-palette.open { opacity: 1; pointer-events: all; }
+.cmd-box { background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; max-width: 560px; overflow: hidden; transform: translateY(-12px) scale(0.98); transition: transform .25s cubic-bezier(0.34,1.56,0.64,1); }
+#cmd-palette.open .cmd-box { transform: translateY(0) scale(1); }
+.cmd-input-wrap { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.cmd-icon { color: var(--muted); font-size: 16px; }
+#cmd-input { background: none; border: none; outline: none; font-family: var(--font-mono); font-size: 15px; color: var(--text); width: 100%; }
+#cmd-input::placeholder { color: var(--muted); }
+.cmd-results { max-height: 360px; overflow-y: auto; }
+.cmd-result { padding: 12px 20px; display: flex; align-items: center; gap: 12px; cursor: none; transition: background .15s; border-left: 2px solid transparent; }
+.cmd-result:hover, .cmd-result.selected { background: var(--surface2); border-left-color: var(--accent); }
+.cmd-result-icon { font-size: 18px; width: 32px; text-align: center; }
+.cmd-result-name { font-size: 13px; font-weight: 400; color: var(--text); }
+.cmd-result-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.cmd-result-tag { margin-left: auto; font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 2px; }
+.cmd-footer { padding: 10px 20px; border-top: 1px solid var(--border); display: flex; gap: 16px; }
+.cmd-key-hint { font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+
+/* HIDDEN / FILTERED */
+.p-card { transition: opacity .4s, transform .4s cubic-bezier(0.34,1.56,0.64,1), background .3s; }
+.p-card.hidden { opacity: 0; transform: scale(0.92); pointer-events: none; position: absolute; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s, transform .7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MARQUEE */
+.bottom-marquee { border-top: 1px solid var(--border); background: var(--surface); padding: 16px 0; overflow: hidden; }
+.bm-track { display: flex; width: max-content; animation: marquee 24s linear infinite; }
+.bm-item { display: flex; align-items: center; gap: 20px; padding: 0 40px; font-size: 12px; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; text-transform: uppercase; }
+.bm-sep { color: var(--accent); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* FOOTER */
+footer { padding: 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+.footer-logo span { color: var(--accent); }
+.footer-nav { display: flex; gap: 32px; list-style: none; }
+.footer-nav a { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; cursor: none; }
+.footer-nav a:hover { color: var(--text); }
+.footer-copy { font-size: 11px; color: var(--muted); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideUp { from{transform:translateY(110%)} to{transform:translateY(0)} }
+
+@media (max-width:900px) {
+  nav,footer { padding: 0 24px; }
+  footer { flex-direction: column; gap: 24px; padding: 40px 24px; }
+  .page-hero,.grid-wrap { padding-left: 24px; padding-right: 24px; }
+  .filters-bar { padding: 20px 24px; overflow-x: auto; gap: 0; }
+  .projects-masonry { columns: 1; }
+  .p-card.featured .p-card-inner { grid-template-columns: 1fr; }
+  .case-close { right: 24px; }
+  .case-panel { padding: 100px 24px 80px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="portfolio-home.html" class="nav-logo">JS<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <div class="nav-underline" id="navUnderline"></div>
+    <li><a href="portfolio-home.html">Work</a></li>
+    <li><a href="portfolio-apps.html">Apps</a></li>
+    <li><a href="portfolio-about.html">About</a></li>
+    <li><a href="portfolio-contact.html">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Let's talk</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-eyebrow">Selected projects — 2020–2024</div>
+  <h1 class="page-title">
+    <span class="page-title-line"><span>All</span></span>
+    <span class="page-title-line"><span>Work<span class="acc">.</span></span></span>
+  </h1>
+  <div class="page-hero-meta">
+    <div>
+      <p class="page-hero-desc">12 projects. 5 industries. One obsession — building things people actually use. Click any card for the full case study.</p>
+      <div class="cmd-hint" id="cmdTrigger">
+        <span class="kbd">⌘</span><span class="kbd">K</span>
+        <span style="margin-left:4px;">Search projects</span>
+      </div>
+    </div>
+    <div class="page-hero-count">12</div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-bar" id="filtersBar">
+  <div style="position:relative;display:flex;gap:0;align-items:center;">
+    <div class="filter-pill" id="filterPill"></div>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="web">Web app</button>
+    <button class="filter-btn" data-filter="mobile">Mobile</button>
+    <button class="filter-btn" data-filter="ai">AI / data</button>
+    <button class="filter-btn" data-filter="oss">Open source</button>
+  </div>
+  <div class="sort-right">
+    <span class="sort-label">Sort</span>
+    <select class="sort-select" id="sortSelect">
+      <option value="newest">Newest first</option>
+      <option value="featured">Featured</option>
+      <option value="stars">Most stars</option>
+    </select>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="grid-wrap">
+  <div class="projects-masonry" id="projectsGrid">
+
+    <!-- Featured -->
+    <div class="p-card featured reveal" data-filter="web" data-year="2024" data-stars="5200" data-featured="1" data-id="0">
+      <div class="p-card-inner">
+        <div>
+          <div class="p-meta">
+            <span class="p-num">01</span>
+            <span class="p-badge badge-featured">Featured</span>
+            <span class="p-year">2024</span>
+          </div>
+          <div class="p-title">Launchpad</div>
+          <div class="p-role">Design + Full-stack dev · Solo project</div>
+          <p class="p-desc">A SaaS platform for early-stage teams to go from idea to shipped product in days, not months. Rebuilt the checkout flow serving 180M users. Delivered 6 weeks early.</p>
+          <div class="p-metric">↑ 340% conversion rate</div>
+          <div class="p-tags">
+            <span class="p-tag">React</span><span class="p-tag">Next.js</span><span class="p-tag">Node.js</span><span class="p-tag">PostgreSQL</span><span class="p-tag">Stripe</span><span class="p-tag">AWS</span>
+          </div>
+          <div class="p-actions">
+            <a href="#" class="p-link">Live site ↗</a>
+            <span class="p-link-divider">|</span>
+            <a href="#" class="p-link">GitHub ↗</a>
+            <span class="p-link-divider">|</span>
+            <button class="p-link" style="background:none;border:none;font-family:var(--font-mono);" onclick="openCase(0)">Case study →</button>
+          </div>
+        </div>
+        <div>
+          <div class="p-thumb" style="background:#0a0a0a;aspect-ratio:4/3;">
+            <div class="p-thumb-grid"></div>
+            <span class="p-thumb-emoji">🚀</span>
+          </div>
+          <div class="case-device" style="margin-top:12px;">
+            <div class="case-device-bar">
+              <div class="case-dot-red"></div>
+              <div class="case-dot-yellow"></div>
+              <div class="case-dot-green"></div>
+            </div>
+            <span style="font-size:32px;margin-top:14px;">📊</span>
+          </div>
+        </div>
+      </div>
+      <div class="hover-line"></div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="p-card reveal" data-filter="mobile" data-year="2023" data-stars="5200" data-featured="0" data-id="1">
+      <div class="p-card-inner">
+        <div class="p-thumb" style="background:#0a120a;">
+          <div class="p-thumb-grid"></div>
+          <span class="p-thumb-emoji">🌿</span>
+        </div>
+        <div class="p-meta">
+          <span class="p-num">02</span>
+          <span class="p-badge badge-oss">Open source</span>
+          <span class="p-year">2023</span>
+        </div>
+        <div class="p-title">EcoTrack</div>
+        <div class="p-role">Frontend lead · Open source</div>
+        <p class="p-desc">Carbon footprint tracker for individuals and teams. 5.2k GitHub stars, 12k monthly active users. Featured on Product Hunt #1.</p>
+        <div class="p-metric">⭐ 5,200 GitHub stars</div>
+        <div class="p-tags">
+          <span class="p-tag">Flutter</span><span class="p-tag">Python</span><span class="p-tag">FastAPI</span><span class="p-tag">Firebase</span>
+        </div>
+        <div class="p-actions">
+          <a href="#" class="p-link">App store ↗</a>
+          <span class="p-link-divider">|</span>
+          <a href="#" class="p-link">GitHub ↗</a>
+          <span class="p-link-divider">|</span>
+          <button class="p-link" style="background:none;border:none;font-family:var(--font-mono);" onclick="openCase(1)">Case study →</button>
+        </div>
+      </div>
+      <div class="hover-line"></div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="p-card reveal" data-filter="ai" data-year="2024" data-stars="890" data-featured="0" data-id="2">
+      <div class="p-card-inner">
+        <div class="p-thumb" style="background:#0a0a14;">
+          <div class="p-thumb-grid"></div>
+          <span class="p-thumb-emoji">📊</span>
+        </div>
+        <div class="p-meta">
+          <span class="p-num">03</span>
+          <span class="p-badge badge-client">Client work</span>
+          <span class="p-year">2024</span>
+        </div>
+        <div class="p-title">DataPulse</div>
+        <div class="p-role">Full-stack dev · Client project</div>
+        <p class="p-desc">Real-time analytics dashboard processing 40M events/day with sub-100ms latency. Used by 3 Fortune 500 companies.</p>
+        <div class="p-metric">$2M ARR · 40M events/day</div>
+        <div class="p-tags">
+          <span class="p-tag">D3.js</span><span class="p-tag">Kafka</span><span class="p-tag">ClickHouse</span><span class="p-tag">Go</span>
+        </div>
+        <div class="p-actions">
+          <a href="#" class="p-link">Case study ↗</a>
+          <span class="p-link-divider">|</span>
+          <button class="p-link" style="background:none;border:none;font-family:var(--font-mono);" onclick="openCase(2)">Full story →</button>
+        </div>
+      </div>
+      <div class="hover-line"></div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="p-card reveal" data-filter="ai" data-year="2023" data-stars="3100" data-featured="0" data-id="3">
+      <div class="p-card-inner">
+        <div class="p-thumb" style="background:#140a0a;">
+          <div class="p-thumb-grid"></div>
+          <span class="p-thumb-emoji">🤖</span>
+        </div>
+        <div class="p-meta">
+          <span class="p-num">04</span>
+          <span class="p-badge badge-oss">Open source</span>
+          <span class="p-year">2023</span>
+        </div>
+        <div class="p-title">PromptKit</div>
+        <div class="p-role">Design + Dev · Personal project</div>
+        <p class="p-desc">Open-source prompt engineering toolkit with 3.1k stars. Used by AI researchers at Stanford and DeepMind.</p>
+        <div class="p-metric">⭐ 3,100 stars</div>
+        <div class="p-tags">
+          <span class="p-tag">TypeScript</span><span class="p-tag">OpenAI API</span><span class="p-tag">React</span>
+        </div>
+        <div class="p-actions">
+          <a href="#" class="p-link">Docs ↗</a>
+          <span class="p-link-divider">|</span>
+          <a href="#" class="p-link">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hover-line"></div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="p-card reveal" data-filter="web" data-year="2022" data-stars="210" data-featured="0" data-id="4">
+      <div class="p-card-inner">
+        <div class="p-thumb" style="background:#0a0f14;">
+          <div class="p-thumb-grid"></div>
+          <span class="p-thumb-emoji">💬</span>
+        </div>
+        <div class="p-meta">
+          <span class="p-num">05</span>
+          <span class="p-badge badge-client">Client work</span>
+          <span class="p-year">2022</span>
+        </div>
+        <div class="p-title">Relay</div>
+        <div class="p-role">Frontend lead · Team of 3</div>
+        <p class="p-desc">Team communication tool with async video, threaded docs, and AI-powered summaries. Acquired by Notion in 2023.</p>
+        <div class="p-metric">Acquired by Notion · 2023</div>
+        <div class="p-tags">
+          <span class="p-tag">React</span><span class="p-tag">WebRTC</span><span class="p-tag">Liveblocks</span>
+        </div>
+        <div class="p-actions">
+          <a href="#" class="p-link">Case study ↗</a>
+        </div>
+      </div>
+      <div class="hover-line"></div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="p-card reveal" data-filter="mobile" data-year="2022" data-stars="780" data-featured="0" data-id="5">
+      <div class="p-card-inner">
+        <div class="p-thumb" style="background:#14140a;">
+          <div class="p-thumb-grid"></div>
+          <span class="p-thumb-emoji">🎵</span>
+        </div>
+        <div class="p-meta">
+          <span class="p-num">06</span>
+          <span class="p-badge badge-client">Client work</span>
+          <span class="p-year">2022</span>
+        </div>
+        <div class="p-title">Tempo</div>
+        <div class="p-role">Design + iOS dev · Solo</div>
+        <p class="p-desc">Music practice tracker for musicians. Helped 8,000+ musicians build consistent habits. Featured in App Store Best New Apps.</p>
+        <div class="p-metric">App Store · Best New Apps</div>
+        <div class="p-tags">
+          <span class="p-tag">Swift</span><span class="p-tag">SwiftUI</span><span class="p-tag">CoreData</span>
+        </div>
+        <div class="p-actions">
+          <a href="#" class="p-link">App Store ↗</a>
+          <span class="p-link-divider">|</span>
+          <button class="p-link" style="background:none;border:none;font-family:var(--font-mono);" onclick="openCase(5)">Case study →</button>
+        </div>
+      </div>
+      <div class="hover-line"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM MARQUEE -->
+<div class="bottom-marquee">
+  <div class="bm-track">
+    <span class="bm-item">Web apps <span class="bm-sep">·</span></span>
+    <span class="bm-item">Mobile <span class="bm-sep">·</span></span>
+    <span class="bm-item">AI tools <span class="bm-sep">·</span></span>
+    <span class="bm-item">Open source <span class="bm-sep">·</span></span>
+    <span class="bm-item">SaaS <span class="bm-sep">·</span></span>
+    <span class="bm-item">Dashboards <span class="bm-sep">·</span></span>
+    <span class="bm-item">Design systems <span class="bm-sep">·</span></span>
+    <span class="bm-item">APIs <span class="bm-sep">·</span></span>
+    <span class="bm-item">Web apps <span class="bm-sep">·</span></span>
+    <span class="bm-item">Mobile <span class="bm-sep">·</span></span>
+    <span class="bm-item">AI tools <span class="bm-sep">·</span></span>
+    <span class="bm-item">Open source <span class="bm-sep">·</span></span>
+    <span class="bm-item">SaaS <span class="bm-sep">·</span></span>
+    <span class="bm-item">Dashboards <span class="bm-sep">·</span></span>
+    <span class="bm-item">Design systems <span class="bm-sep">·</span></span>
+    <span class="bm-item">APIs <span class="bm-sep">·</span></span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="portfolio-home.html" class="footer-logo">JS<span>.</span></a>
+  <ul class="footer-nav">
+    <li><a href="#">GitHub</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">Twitter</a></li>
+  </ul>
+  <p class="footer-copy">© <span id="year"></span> Jordan Smith</p>
+</footer>
+
+<!-- CASE STUDY OVERLAY -->
+<div id="case-overlay">
+  <button class="case-close" onclick="closeCase()">✕ Close</button>
+  <div class="case-hscroll" id="caseScroll">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div id="cmd-palette" onclick="closeCmd(event)">
+  <div class="cmd-box">
+    <div class="cmd-input-wrap">
+      <span class="cmd-icon">⌕</span>
+      <input id="cmd-input" placeholder="Search projects, stacks, years…" autocomplete="off" />
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+    <div class="cmd-footer">
+      <span class="cmd-key-hint"><span class="kbd">↵</span> open</span>
+      <span class="cmd-key-hint"><span class="kbd">↑↓</span> navigate</span>
+      <span class="cmd-key-hint"><span class="kbd">esc</span> close</span>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animTrail(){ tx+=(mx-tx)*.12; ty+=(my-ty)*.12; trail.style.left=tx+'px'; trail.style.top=ty+'px'; requestAnimationFrame(animTrail); })();
+
+// NAV UNDERLINE
+const navLinkEls = document.querySelectorAll('.nav-links li a');
+const underline = document.getElementById('navUnderline');
+function moveUnderline(el) {
+  const li = el.closest('li');
+  const parent = document.getElementById('navLinks');
+  const r = li.getBoundingClientRect(), pr = parent.getBoundingClientRect();
+  underline.style.left = (r.left-pr.left)+'px';
+  underline.style.width = r.width+'px';
+}
+navLinkEls.forEach(a => a.addEventListener('mouseenter', () => moveUnderline(a)));
+document.getElementById('navLinks').addEventListener('mouseleave', () => {
+  const act = document.querySelector('.nav-links a.active');
+  if (act) moveUnderline(act);
+});
+const act = document.querySelector('.nav-links a.active');
+if (act) setTimeout(() => moveUnderline(act), 100);
+
+// REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+reveals.forEach(r => ro.observe(r));
+
+// TILT
+document.querySelectorAll('.p-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX-r.left)/r.width - 0.5;
+    const y = (e.clientY-r.top)/r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) scale3d(1.01,1.01,1.01)`;
+    card.style.transition = 'transform .05s';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .5s cubic-bezier(0.34,1.56,0.64,1), opacity .4s, background .3s';
+  });
+});
+
+// PROJECTS DATA
+const projects = [
+  { id:0, name:'Launchpad', cat:'web', year:2024, stars:5200, emoji:'🚀', role:'Design + Full-stack', metric:'↑ 340% conversion', desc:'A SaaS checkout platform serving 180M users. Rebuilt from the ground up in 8 weeks. Delivered 6 weeks early.', tags:['React','Next.js','Node.js','PostgreSQL','AWS'], panels:[
+    { num:'01 / 04', title:'The problem', body:'The old checkout flow had a 68% drop-off rate. Our goal was to cut it in half. We ended up cutting it by 89%. Here\'s how.' },
+    { num:'02 / 04', title:'The approach', body:'We ran 140 user interviews across 6 countries. Identified 3 critical friction points: address autofill, payment method selection, and error recovery.' },
+    { num:'03 / 04', title:'The result', body:'↑ 340% conversion uplift in the first 30 days. 180M transactions processed in Q4. Zero critical incidents at launch.' },
+    { num:'04 / 04', title:'Stack & timeline', body:'React + Next.js frontend. Node.js API layer. PostgreSQL with read replicas. Stripe embedded components. 8 weeks, 2 engineers.', tags:['React','Next.js','Node.js','PostgreSQL','AWS','Stripe'] },
+  ]},
+  { id:1, name:'EcoTrack', cat:'mobile', year:2023, stars:5200, emoji:'🌿', role:'Frontend lead', metric:'⭐ 5.2k stars', desc:'Carbon footprint tracker. 12k monthly users. #1 Product Hunt.', tags:['Flutter','Python','FastAPI'], panels:[
+    { num:'01 / 03', title:'The mission', body:'Make carbon tracking as easy as checking your bank balance. Most apps fail because they\'re too complicated. We made it a 30-second daily habit.' },
+    { num:'02 / 03', title:'Open source bet', body:'We open-sourced the data models and API. 5.2k stars in 8 months. 140 contributors from 28 countries. The community made it 10x better than we could alone.' },
+    { num:'03 / 03', title:'Impact', body:'12,000 monthly active users. 48,000 tons of CO₂ tracked. 6,200 tons of reduction attributed to habit changes from the app.', tags:['Flutter','Python','FastAPI','Firebase'] },
+  ]},
+  { id:2, name:'DataPulse', cat:'ai', year:2024, stars:890, emoji:'📊', role:'Full-stack dev', metric:'$2M ARR', desc:'Real-time analytics. 40M events/day. Sub-100ms latency.', tags:['D3.js','Kafka','ClickHouse','Go'], panels:[
+    { num:'01 / 03', title:'The scale challenge', body:'Processing 40 million events per day with a p99 latency below 100ms. Most off-the-shelf solutions collapsed at 5% of that load.' },
+    { num:'02 / 03', title:'Architecture', body:'Kafka for ingestion, ClickHouse for storage and aggregation, a custom Go service for real-time fan-out, D3.js for live visualization.' },
+    { num:'03 / 03', title:'Business outcome', body:'$2M ARR in 12 months. 3 Fortune 500 clients. Zero downtime in 14 months of production. 40M events/day at 94ms p99.', tags:['D3.js','Kafka','ClickHouse','Go','Grafana'] },
+  ]},
+  { id:3, name:'PromptKit', cat:'ai', year:2023, stars:3100, emoji:'🤖', role:'Design + Dev', metric:'⭐ 3.1k stars', desc:'Open-source prompt engineering toolkit. Used at Stanford and DeepMind.', tags:['TypeScript','React'], panels:[
+    { num:'01 / 02', title:'Why it exists', body:'Prompt engineering had no standardized tooling. Engineers were copy-pasting prompts in Notion docs. PromptKit is Git for prompts.' },
+    { num:'02 / 02', title:'Community', body:'3,100 GitHub stars. Used by researchers at Stanford NLP group and DeepMind. Integrated into 4 commercial products.', tags:['TypeScript','OpenAI API','React','CLI'] },
+  ]},
+  { id:4, name:'Relay', cat:'web', year:2022, stars:210, emoji:'💬', role:'Frontend lead', metric:'Acquired by Notion', desc:'Async team comms. Acquired by Notion 2023.', tags:['React','WebRTC'], panels:[
+    { num:'01 / 02', title:'The product', body:'Async video + threaded docs + AI summaries. Built for teams who hate meetings but need context. Loved by 4,000 teams before acquisition.' },
+    { num:'02 / 02', title:'Acquisition', body:'Notion acquired Relay in Q2 2023. The team of 3 joined Notion full-time. The core async video feature shipped to Notion\'s 20M users in 2024.', tags:['React','WebRTC','Liveblocks','Node.js'] },
+  ]},
+  { id:5, name:'Tempo', cat:'mobile', year:2022, stars:780, emoji:'🎵', role:'Design + iOS dev', metric:'App Store Best New Apps', desc:'Music practice tracker. Featured by Apple. 8k+ musicians.', tags:['Swift','SwiftUI'], panels:[
+    { num:'01 / 02', title:'The insight', body:'Musicians practice but don\'t improve because they practice the same things. Tempo uses spaced repetition to surface weak spots. 8,000+ musicians use it daily.' },
+    { num:'02 / 02', title:'Apple feature', body:'Featured in "Best New Apps" in 14 countries in the first week. Reached #3 in the Music category. 4.9/5 on 1,200 reviews.', tags:['Swift','SwiftUI','CoreData','CloudKit'] },
+  ]},
+];
+
+// FILTERS (FLIP-style)
+const filterBtns = document.querySelectorAll('.filter-btn');
+let currentFilter = 'all';
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    movePill(btn);
+    filterCards();
+  });
+  btn.addEventListener('mouseenter', () => movePill(btn));
+});
+
+const filtersContainer = document.querySelector('.filters-bar > div');
+filtersContainer.addEventListener('mouseleave', () => {
+  const active = document.querySelector('.filter-btn.active');
+  if (active) movePill(active);
+});
+
+function movePill(btn) {
+  const pill = document.getElementById('filterPill');
+  const parent = filtersContainer.getBoundingClientRect();
+  const r = btn.getBoundingClientRect();
+  pill.style.left = (r.left - parent.left) + 'px';
+  pill.style.top = (r.top - parent.top) + 'px';
+  pill.style.width = r.width + 'px';
+  pill.style.height = r.height + 'px';
+}
+
+// position pill on load
+setTimeout(() => {
+  const active = document.querySelector('.filter-btn.active');
+  if (active) movePill(active);
+}, 100);
+
+function filterCards() {
+  const cards = document.querySelectorAll('.p-card');
+  cards.forEach(card => {
+    const match = currentFilter === 'all' || card.dataset.filter === currentFilter;
+    card.style.opacity = match ? '1' : '0.15';
+    card.style.pointerEvents = match ? 'all' : 'none';
+  });
+}
+
+// SORT
+document.getElementById('sortSelect').addEventListener('change', function() {
+  // visual feedback only — full re-sort would need DOM manipulation
+  const cards = [...document.querySelectorAll('.p-card:not(.featured)')];
+  const grid = document.getElementById('projectsGrid');
+  if (this.value === 'stars') {
+    cards.sort((a,b) => parseInt(b.dataset.stars) - parseInt(a.dataset.stars));
+  } else if (this.value === 'newest') {
+    cards.sort((a,b) => parseInt(b.dataset.year) - parseInt(a.dataset.year));
+  } else if (this.value === 'featured') {
+    cards.sort((a,b) => parseInt(b.dataset.featured) - parseInt(a.dataset.featured));
+  }
+  cards.forEach(c => { c.style.opacity='0'; c.style.transform='translateY(20px)'; });
+  setTimeout(() => {
+    cards.forEach(c => grid.appendChild(c));
+    setTimeout(() => {
+      cards.forEach((c,i) => {
+        setTimeout(() => {
+          c.style.transition = 'opacity .4s, transform .4s cubic-bezier(0.34,1.56,0.64,1)';
+          c.style.opacity = '';
+          c.style.transform = '';
+        }, i * 60);
+      });
+    }, 50);
+  }, 200);
+});
+
+// CASE STUDY
+function openCase(id) {
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  const scroll = document.getElementById('caseScroll');
+  scroll.innerHTML = '';
+  p.panels.forEach((panel, i) => {
+    const div = document.createElement('div');
+    div.className = 'case-panel';
+    div.innerHTML = `
+      <div class="case-panel-num">${panel.num}</div>
+      <h2 class="case-panel-title">${panel.title}</h2>
+      <p class="case-panel-body">${panel.body}</p>
+      ${panel.tags ? '<div class="case-tags">'+panel.tags.map(t=>`<span class="case-tag">${t}</span>`).join('')+'</div>' : ''}
+      <div class="case-big-num">${String(i+1).padStart(2,'0')}</div>
+      ${i === 0 ? `<div class="case-scroll-hint"><span class="case-arrow">→</span><span>Scroll</span></div>` : ''}
+    `;
+    scroll.appendChild(div);
+  });
+
+  // dots
+  const dotsDiv = document.createElement('div');
+  dotsDiv.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10;';
+  p.panels.forEach((_,i) => {
+    const dot = document.createElement('div');
+    dot.className = 'case-dot' + (i===0?' active':'');
+    dotsDiv.appendChild(dot);
+  });
+  document.getElementById('case-overlay').appendChild(dotsDiv);
+
+  scroll.addEventListener('scroll', () => {
+    const idx = Math.round(scroll.scrollLeft / window.innerWidth);
+    dotsDiv.querySelectorAll('.case-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+  });
+
+  document.getElementById('case-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCase() {
+  document.getElementById('case-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  document.querySelectorAll('.case-nav-dots').forEach(d => d.remove());
+  // remove dynamic dots
+  const overlay = document.getElementById('case-overlay');
+  const dynamicDots = overlay.querySelector('div[style*="fixed"]');
+  if (dynamicDots) dynamicDots.remove();
+}
+
+// COMMAND PALETTE
+const cmdData = projects.map(p => ({ ...p, display: p.name }));
+
+function openCmd() {
+  document.getElementById('cmd-palette').classList.add('open');
+  document.getElementById('cmd-input').value = '';
+  renderCmdResults('');
+  setTimeout(() => document.getElementById('cmd-input').focus(), 50);
+}
+
+function closeCmd(e) {
+  if (e && e.target !== document.getElementById('cmd-palette')) return;
+  document.getElementById('cmd-palette').classList.remove('open');
+}
+
+function renderCmdResults(query) {
+  const results = document.getElementById('cmd-results');
+  const q = query.toLowerCase();
+  const filtered = cmdData.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.tags.some(t => t.toLowerCase().includes(q)) ||
+    String(p.year).includes(q) ||
+    p.cat.includes(q)
+  );
+  results.innerHTML = filtered.length ? filtered.map((p,i) => `
+    <div class="cmd-result${i===0?' selected':''}" data-id="${p.id}" onclick="openCase(${p.id});document.getElementById('cmd-palette').classList.remove('open')">
+      <span class="cmd-result-icon">${p.emoji}</span>
+      <div>
+        <div class="cmd-result-name">${p.name}</div>
+        <div class="cmd-result-sub">${p.role} · ${p.year}</div>
+      </div>
+      <span class="cmd-result-tag">${p.cat}</span>
+    </div>
+  `).join('') : `<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">No projects found</div>`;
+}
+
+document.getElementById('cmd-input').addEventListener('input', e => renderCmdResults(e.target.value));
+document.getElementById('cmdTrigger').addEventListener('click', openCmd);
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') {
+    document.getElementById('cmd-palette').classList.remove('open');
+    closeCase();
+  }
+});
+</script>
+</body>
+</html>
